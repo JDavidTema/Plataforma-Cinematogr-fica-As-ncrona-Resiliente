@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cine Reel — Catálogo Modular (ESM)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css?v=4">
+</head>
+<body>
+
+<!-- Pantalla de carga mientras Promise.allSettled resuelve los 3 servicios -->
+<div class="pantalla-carga" id="pantalla-carga">
+  <div class="spinner"></div>
+  <p>Cargando catálogo, reseñas y anuncios en paralelo…</p>
+</div>
+
+<div class="sprocket-strip" id="strip-top"></div>
+
+<header>
+  <button class="lang-switch" id="lang-switch" aria-label="Cambiar idioma / Switch language">
+    <span class="activo" data-val="es">ES</span><span data-val="en">EN</span>
+  </button>
+
+  <h1>CINE&nbsp;REEL</h1>
+  <p id="subtitulo">Tu catálogo de películas, categoría por categoría</p>
+
+  <div class="tabs">
+    <button class="tab-btn activo" data-vista="catalogo"><span id="tab-catalogo-texto">Catálogo</span></button>
+    <button class="tab-btn" data-vista="favoritos">♥ <span id="tab-favoritos-texto">Favoritos</span> <span class="num" id="num-fav">0</span></button>
+  </div>
+</header>
+
+<!-- Avisos no bloqueantes cuando Reseñas o Anuncios fallan (Promise.allSettled) -->
+<div id="avisos"></div>
+<div id="banner-resenas"></div>
+<div id="banner-anuncio"></div>
+
+<div class="buscador-wrap">
+  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+  <input type="text" id="buscador" placeholder="Buscar película por título…" autocomplete="off">
+</div>
+
+<nav class="filtros" id="filtros"></nav>
+
+<main>
+  <div id="grid"></div>
+  <p id="vacio"><span id="vacio-titulo">No hay películas que coincidan.</span><span class="sub" id="vacio-sub"></span></p>
+</main>
+
+<footer id="footer-texto">CINE REEL · CATÁLOGO PERSONAL · Arquitectura modular ESM</footer>
+
+<div class="sprocket-strip" id="strip-bottom"></div>
+
+<!-- Modal de detalle -->
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal-box">
+    <div class="modal-poster" id="modal-poster"></div>
+    <div class="modal-body">
+      <button class="btn-cerrar" id="btn-cerrar" aria-label="Cerrar">✕</button>
+      <span class="genero-tag" id="modal-genero"></span>
+      <h2 id="modal-titulo"></h2>
+      <div class="modal-meta" id="modal-meta"></div>
+      <p class="modal-sinopsis" id="modal-sinopsis"></p>
+      <button class="btn-like-modal" id="modal-like">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.2C.5 8.4 2.3 5 6 5c2.1 0 3.6 1.2 6 3.6C14.4 6.2 15.9 5 18 5c3.7 0 5.5 3.4 4 6.8-2.5 4.6-10 9.2-10 9.2z"/></svg>
+        <span id="modal-like-texto">Agregar a favoritos</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Único punto de entrada de JS: type="module" habilita import/export nativo -->
+<script type="module" src="js/main.js?v=4"></script>
+</body>
+</html>

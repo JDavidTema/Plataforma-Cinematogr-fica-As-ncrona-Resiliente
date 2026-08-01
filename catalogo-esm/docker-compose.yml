@@ -1,0 +1,5 @@
+services:
+  catalogo-esm:
+    build: .
+    ports:
+      - "8080:80"
