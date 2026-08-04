@@ -1,0 +1,1 @@
+{"version":3,"file":"state.js","sourceRoot":"","sources":["../src/state.ts"],"names":[],"mappings":"AAgBA,MAAM,UAAU,kBAAkB;IAChC,OAAO;QACL,MAAM,EAAE,IAAI;QACZ,eAAe,EAAE,OAAO;QACxB,WAAW,EAAE,UAAU;QACvB,OAAO,EAAE,EAAE;QACX,SAAS,EAAE,IAAI,GAAG,EAAU;QAC5B,mBAAmB,EAAE,IAAI;KAC1B,CAAC;AACJ,CAAC"}

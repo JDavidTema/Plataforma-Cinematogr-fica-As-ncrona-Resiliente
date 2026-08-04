@@ -1,0 +1,1 @@
+{"version":3,"file":"Categoria.js","sourceRoot":"","sources":["../../src/entities/Categoria.ts"],"names":[],"mappings":"AAYA,MAAM,CAAC,MAAM,UAAU,GAAyB;IAC9C,QAAQ;IACR,SAAS;IACT,OAAO;IACP,iBAAiB;IACjB,QAAQ;CACT,CAAC;AAEF,MAAM,UAAU,iBAAiB,CAAC,KAAa;IAC7C,OAAQ,UAAgC,CAAC,QAAQ,CAAC,KAAK,CAAC,CAAC;AAC3D,CAAC"}

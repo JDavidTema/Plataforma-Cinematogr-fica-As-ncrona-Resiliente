@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cine Reel — Catálogo de Películas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #14100d;
+    --bg-soft: #1c1712;
+    --bg-soft2: #241d16;
+    --card-border: #2c241c;
+    --gold: #d4a12f;
+    --gold-bright: #f0c04e;
+    --cream: #f2e8d5;
+    --cream-dim: #b8ac96;
+    --burgundy: #7a2333;
+    --heart: #e0435a;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html{
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  body{
+    margin:0;
+    width: 100%;
+    overflow-x: hidden;
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(212,161,47,0.07), transparent 40%),
+      radial-gradient(circle at 85% 100%, rgba(122,35,51,0.10), transparent 45%);
+    color: var(--cream);
+    font-family: 'Oswald', sans-serif;
+    min-height: 100vh;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* ---------- Sprocket film-strip bars ---------- */
+  .sprocket-strip{
+    height: 22px;
+    background-color:#0c0906;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    position: relative;
+  }
+  .sprocket-strip::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image: repeating-linear-gradient(90deg, #0c0906 0 8px, transparent 8px 30px);
+  }
+  .sprocket-strip span{
+    position:relative;
+    flex: 0 0 30px;
+    height: 10px;
+    margin: 0 10px;
+    border-radius: 2px;
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1px #000;
+  }
+
+  /* ---------- Header / Marquee ---------- */
+  header{
+    padding: 34px 5vw 24px;
+    text-align:center;
+    background: linear-gradient(180deg, #1a1410, var(--bg));
+    border-bottom: 1px solid var(--card-border);
+  }
+  header h1{
+    font-family:'Bebas Neue', sans-serif;
+    font-size: clamp(2.4rem, 7vw, 4.2rem);
+    letter-spacing: 6px;
+    margin: 0;
+    color: var(--gold-bright);
+    text-shadow: 0 0 18px rgba(240,192,78,0.35), 0 0 2px rgba(240,192,78,0.6);
+  }
+  header p{
+    color: var(--cream-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    margin: 8px 0 0;
+  }
+
+  /* ---------- Language switch ---------- */
+  header{ position: relative; }
+  .lang-switch{
+    position: absolute;
+    top: 18px;
+    right: 5vw;
+    display:flex;
+    align-items:center;
+    gap: 2px;
+    background: var(--bg-soft);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    padding: 3px;
+    cursor: pointer;
+  }
+  .lang-switch span{
+    padding: 5px 10px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 999px;
+    color: var(--cream-dim);
+    transition: all .2s ease;
+  }
+  .lang-switch span.activo{
+    background: var(--gold);
+    color: #16110c;
+    box-shadow: 0 0 10px rgba(240,192,78,0.5);
+  }
+  @media (max-width: 560px){
+    .lang-switch{ position: static; margin: 14px auto 0; width: fit-content; }
+  }
+
+  /* ---------- Tabs (Catálogo / Favoritos) ---------- */
+  .tabs{
+    display:flex;
+    justify-content:center;
+    gap: 4px;
+    margin: 22px auto 0;
+    max-width: 360px;
+    background: var(--bg-soft);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    padding: 4px;
+  }
+  .tab-btn{
+    flex: 1;
+    padding: 9px 14px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--cream-dim);
+    font-family:'Oswald', sans-serif;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.76rem;
+    cursor: pointer;
+    transition: all .2s ease;
+  }
+  .tab-btn.activo{
+    background: var(--burgundy);
+    color: var(--cream);
+    box-shadow: 0 0 12px rgba(122,35,51,0.6);
+  }
+  .tab-btn span.num{
+    color: var(--gold-bright);
+    margin-left: 4px;
+  }
+
+  /* ---------- Search ---------- */
+  .buscador-wrap{
+    max-width: 460px;
+    margin: 18px auto 0;
+    padding: 0 5vw;
+    position: relative;
+  }
+  #buscador{
+    width: 100%;
+    padding: 11px 16px 11px 40px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+    background: var(--bg-soft);
+    color: var(--cream);
+    font-family:'Oswald', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  #buscador::placeholder{ color: var(--cream-dim); }
+  #buscador:focus{
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212,161,47,0.15);
+  }
+  .buscador-wrap svg{
+    position:absolute;
+    left: calc(5vw + 13px);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px; height: 16px;
+    stroke: var(--cream-dim);
+    fill: none;
+    stroke-width: 2;
+    pointer-events: none;
+  }
+
+  /* ---------- Filter buttons (marquee bulbs) ---------- */
+  nav.filtros{
+    display:flex;
+    flex-wrap: wrap;
+    justify-content:center;
+    gap: 10px;
+    padding: 20px 5vw 4px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .btn-filtro{
+    position:relative;
+    font-family:'Oswald', sans-serif;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-size: 0.82rem;
+    color: var(--cream-dim);
+    background: var(--bg-soft);
+    border: 1px solid var(--card-border);
+    padding: 10px 20px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: color .2s ease, border-color .2s ease, transform .15s ease, box-shadow .2s ease;
+  }
+  .btn-filtro::before{
+    content:"";
+    position:absolute;
+    top:5px; left:8px;
+    width:5px; height:5px;
+    border-radius:50%;
+    background: var(--card-border);
+    box-shadow:
+      12px 0 0 var(--card-border),
+      calc(100% - 20px) 0 0 var(--card-border);
+  }
+  .btn-filtro:hover{
+    color: var(--cream);
+    border-color: var(--gold);
+    transform: translateY(-1px);
+  }
+  .btn-filtro.activo{
+    color: #16110c;
+    background: var(--gold);
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 16px rgba(240,192,78,0.55);
+  }
+  .btn-filtro.activo::before{
+    background: var(--gold-bright);
+    box-shadow:
+      12px 0 0 var(--gold-bright),
+      calc(100% - 20px) 0 0 var(--gold-bright);
+    animation: parpadeo 1.2s infinite alternate;
+  }
+  @keyframes parpadeo{
+    from{ opacity: 1; }
+    to{ opacity: 0.35; }
+  }
+
+  /* ---------- Grid ---------- */
+  main{
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 10px 5vw 60px;
+  }
+  #grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 22px;
+  }
+
+  .card{
+    background: var(--bg-soft);
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    overflow: hidden;
+    display:flex;
+    flex-direction: column;
+    cursor: pointer;
+    animation: aparecer .35s ease both;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .card:hover{
+    transform: translateY(-4px);
+    border-color: var(--gold);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.4);
+  }
+  @keyframes aparecer{
+    from{ opacity:0; transform: translateY(8px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  .poster{
+    position: relative;
+    aspect-ratio: 2 / 3;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .poster svg.icono-genero{ width: 46%; height: 46%; opacity: 0.85; }
+  .poster::after{
+    content:"";
+    position:absolute; inset:0;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%);
+    pointer-events: none;
+  }
+  .poster img{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity .4s ease;
+  }
+  .poster img.cargada{ opacity: 1; }
+
+  .anio-tag{
+    position:absolute;
+    top:8px; left:8px;
+    z-index:2;
+    font-size: 0.68rem;
+    letter-spacing: 1px;
+    padding: 3px 7px;
+    background: rgba(0,0,0,0.45);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 3px;
+    color: var(--cream-dim);
+  }
+
+  .btn-like{
+    position:absolute;
+    top:6px; right:6px;
+    z-index:3;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(10,8,6,0.55);
+    backdrop-filter: blur(2px);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    transition: transform .15s ease, background .2s ease;
+  }
+  .btn-like:hover{ transform: scale(1.1); }
+  .btn-like svg{ width: 18px; height: 18px; }
+  .btn-like path{
+    fill: none;
+    stroke: var(--cream);
+    stroke-width: 2;
+    transition: fill .2s ease, stroke .2s ease;
+  }
+  .btn-like.liked{ background: rgba(224,67,90,0.25); }
+  .btn-like.liked path{
+    fill: var(--heart);
+    stroke: var(--heart);
+  }
+
+  .info{
+    padding: 12px 14px 14px;
+    border-top: 1px solid var(--card-border);
+  }
+  .info h3{
+    margin: 0 0 4px;
+    font-size: 0.96rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    line-height: 1.25;
+    color: var(--cream);
+  }
+  .info .genero{
+    font-size: 0.68rem;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  #vacio{
+    display:none;
+    text-align:center;
+    padding: 60px 20px;
+    color: var(--cream-dim);
+    letter-spacing: 1px;
+  }
+  #vacio .sub{
+    display:block;
+    margin-top: 6px;
+    font-size: 0.78rem;
+    opacity: 0.7;
+  }
+
+  footer{
+    text-align:center;
+    padding: 18px;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    color: var(--cream-dim);
+    border-top: 1px solid var(--card-border);
+  }
+
+  /* ---------- Modal ---------- */
+  .overlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(8,6,4,0.78);
+    backdrop-filter: blur(3px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding: 24px;
+    z-index: 50;
+    opacity: 0;
+    transition: opacity .2s ease;
+  }
+  .overlay.abierto{ display:flex; opacity: 1; }
+
+  .modal{
+    background: var(--bg-soft2);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    max-width: 640px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    display:grid;
+    grid-template-columns: 180px 1fr;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    transform: translateY(14px) scale(0.98);
+    transition: transform .25s ease;
+  }
+  .overlay.abierto .modal{ transform: translateY(0) scale(1); }
+
+  .modal-poster{
+    position: relative;
+    min-height: 240px;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .modal-poster svg.icono-genero{ width: 44%; height: 44%; opacity: 0.85; }
+  .modal-poster img{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity .4s ease;
+  }
+  .modal-poster img.cargada{ opacity: 1; }
+
+  .modal-body{
+    padding: 22px 24px;
+    position: relative;
+  }
+  .btn-cerrar{
+    position: absolute;
+    top: 12px; right: 12px;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--card-border);
+    background: var(--bg-soft);
+    color: var(--cream-dim);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .btn-cerrar:hover{ color: var(--cream); border-color: var(--gold); }
+
+  .modal-body .genero-tag{
+    display:inline-block;
+    font-size: 0.68rem;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--burgundy);
+    background: rgba(122,35,51,0.15);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .modal-body h2{
+    margin: 0 0 6px;
+    font-family:'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+    font-size: 1.8rem;
+    color: var(--gold-bright);
+    padding-right: 30px;
+  }
+  .modal-meta{
+    font-size: 0.78rem;
+    color: var(--cream-dim);
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+  }
+  .modal-meta strong{ color: var(--cream); font-weight: 600; }
+  .modal-sinopsis{
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--cream);
+    opacity: 0.92;
+    margin-bottom: 18px;
+  }
+  .btn-like-modal{
+    display:inline-flex;
+    align-items:center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--heart);
+    background: transparent;
+    color: var(--cream);
+    font-family:'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background .2s ease;
+  }
+  .btn-like-modal svg{ width: 16px; height: 16px; }
+  .btn-like-modal path{
+    fill: none; stroke: var(--heart); stroke-width: 2;
+    transition: fill .2s ease;
+  }
+  .btn-like-modal.liked{ background: rgba(224,67,90,0.18); }
+  .btn-like-modal.liked path{ fill: var(--heart); }
+
+  @media (max-width: 520px){
+    .modal{ grid-template-columns: 1fr; }
+    .modal-poster{ min-height: 200px; }
+  }
+
+  @media (max-width: 420px){
+    nav.filtros{ gap: 8px; }
+    .btn-filtro{ padding: 8px 14px; font-size: 0.74rem; }
+    #grid{ grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
+    .buscador-wrap svg{ left: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sprocket-strip" id="strip-top"></div>
+
+<header>
+  <button class="lang-switch" id="lang-switch" aria-label="Cambiar idioma / Switch language">
+    <span class="activo" data-val="es">ES</span><span data-val="en">EN</span>
+  </button>
+
+  <h1>CINE&nbsp;REEL</h1>
+  <p id="subtitulo">Tu catálogo de películas, categoría por categoría</p>
+
+  <div class="tabs">
+    <button class="tab-btn activo" data-vista="catalogo"><span id="tab-catalogo-texto">Catálogo</span></button>
+    <button class="tab-btn" data-vista="favoritos">♥ <span id="tab-favoritos-texto">Favoritos</span> <span class="num" id="num-fav">0</span></button>
+  </div>
+</header>
+
+<div class="buscador-wrap">
+  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+  <input type="text" id="buscador" placeholder="Buscar película por título…" autocomplete="off">
+</div>
+
+<nav class="filtros" id="filtros"></nav>
+
+<main>
+  <div id="grid"></div>
+  <p id="vacio"><span id="vacio-titulo">No hay películas que coincidan.</span><span class="sub" id="vacio-sub"></span></p>
+</main>
+
+<footer id="footer-texto">CINE REEL · CATÁLOGO PERSONAL · Imágenes vía Wikipedia</footer>
+
+<div class="sprocket-strip" id="strip-bottom"></div>
+
+<!-- Modal -->
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal-box">
+    <div class="modal-poster" id="modal-poster"></div>
+    <div class="modal-body">
+      <button class="btn-cerrar" id="btn-cerrar" aria-label="Cerrar">✕</button>
+      <span class="genero-tag" id="modal-genero"></span>
+      <h2 id="modal-titulo"></h2>
+      <div class="modal-meta" id="modal-meta"></div>
+      <p class="modal-sinopsis" id="modal-sinopsis"></p>
+      <button class="btn-like-modal" id="modal-like">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.2C.5 8.4 2.3 5 6 5c2.1 0 3.6 1.2 6 3.6C14.4 6.2 15.9 5 18 5c3.7 0 5.5 3.4 4 6.8-2.5 4.6-10 9.2-10 9.2z"/></svg>
+        <span id="modal-like-texto">Agregar a favoritos</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./dist/main.js"></script>
+</body>
+</html>
