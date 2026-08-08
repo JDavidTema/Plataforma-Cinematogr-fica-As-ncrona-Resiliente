@@ -1,54 +1,48 @@
 /**
- * Módulo de orquestación: consume los 3 servicios simulados EN PARALELO
- * usando Promise.allSettled, para que el fallo de un servicio secundario
- * (Reseñas o Anuncios) nunca tumbe el catálogo principal.
+ * Módulo de orquestación: consume los 3 servicios simulados EN
+ * PARALELO con `Promise.allSettled`, y pasa cada payload crudo por su
+ * mapper correspondiente antes de entregarlo — la UI nunca ve un DTO
+ * crudo, solo entidades saneadas.
  */
-
 import { endpointCatalogo, endpointResenas, endpointAnuncios } from "./backendSimulado.js";
-
+import { mapearPeliculas } from "../mappers/peliculaMapper.js";
+import { mapearResenas } from "../mappers/resenasMapper.js";
+import { mapearAnuncio } from "../mappers/anuncioMapper.js";
 export async function cargarDatosIniciales() {
-  const inicio = performance.now();
-
-  const resultados = await Promise.allSettled([
-    endpointCatalogo(),
-    endpointResenas(),
-    endpointAnuncios()
-  ]);
-
-  const [catalogo, resenas, anuncios] = resultados;
-
-  const salida = {
-    peliculas: [],
-    resenas: null,
-    anuncios: null,
-    fallos: [] // lista de servicios que fallaron, para mostrar aviso no bloqueante en la UI
-  };
-
-  if (catalogo.status === "fulfilled") {
-    salida.peliculas = catalogo.value;
-  } else {
-    // El catálogo es el único servicio crítico: si este falla, sí lo reportamos como grave.
-    salida.fallos.push({ servicio: "Catálogo de Películas", motivo: catalogo.reason.message, critico: true });
-  }
-
-  if (resenas.status === "fulfilled") {
-    salida.resenas = resenas.value;
-  } else {
-    salida.fallos.push({ servicio: "Reseñas de Usuarios", motivo: resenas.reason.message, critico: false });
-  }
-
-  if (anuncios.status === "fulfilled") {
-    salida.anuncios = anuncios.value;
-  } else {
-    salida.fallos.push({ servicio: "Anuncios Promocionales", motivo: anuncios.reason.message, critico: false });
-  }
-
-  const duracion = Math.round(performance.now() - inicio);
-  console.log(
-    `%c[Orquestador] Promise.allSettled resuelto en ${duracion}ms · ` +
-    `${resultados.filter(r => r.status === "fulfilled").length}/3 servicios OK`,
-    "color:#d4a12f;font-weight:bold"
-  );
-
-  return salida;
+    const inicio = performance.now();
+    const resultados = await Promise.allSettled([
+        endpointCatalogo(),
+        endpointResenas(),
+        endpointAnuncios()
+    ]);
+    const [catalogo, resenas, anuncios] = resultados;
+    const salida = {
+        peliculas: [],
+        resenas: null,
+        anuncios: null,
+        fallos: []
+    };
+    if (catalogo.status === "fulfilled") {
+        // Aquí es donde el mapper sanea cualquier payload corrupto que haya llegado.
+        salida.peliculas = mapearPeliculas(catalogo.value);
+    }
+    else {
+        salida.fallos.push({ servicio: "Catálogo de Películas", motivo: catalogo.reason.message, critico: true });
+    }
+    if (resenas.status === "fulfilled") {
+        salida.resenas = mapearResenas(resenas.value);
+    }
+    else {
+        salida.fallos.push({ servicio: "Reseñas de Usuarios", motivo: resenas.reason.message, critico: false });
+    }
+    if (anuncios.status === "fulfilled") {
+        salida.anuncios = mapearAnuncio(anuncios.value);
+    }
+    else {
+        salida.fallos.push({ servicio: "Anuncios Promocionales", motivo: anuncios.reason.message, critico: false });
+    }
+    const duracion = Math.round(performance.now() - inicio);
+    const exitosos = resultados.filter((r) => r.status === "fulfilled").length;
+    console.log(`%c[Orquestador] Promise.allSettled resuelto en ${duracion}ms · ${exitosos}/3 servicios OK`, "color:#d4a12f;font-weight:bold");
+    return salida;
 }

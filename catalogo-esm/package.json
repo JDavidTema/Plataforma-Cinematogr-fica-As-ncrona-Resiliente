@@ -1,0 +1,13 @@
+{
+  "name": "catalogo-esm",
+  "version": "2.0.0",
+  "description": "Cine Reel - catálogo de películas con arquitectura ESM + TypeScript estricto",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

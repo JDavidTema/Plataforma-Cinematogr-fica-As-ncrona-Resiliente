@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    /* Entorno de compilación */
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+
+    /* Layout: el código fuente vive en /src, el compilado en /js
+       (index.html sigue apuntando a /js, tal como ya lo hacía) */
+    "rootDir": "./src",
+    "outDir": "./js",
+
+    /* Directivas de restricción OBLIGATORIAS del laboratorio */
+    "strict": true,
+    "noImplicitAny": true,
+    "noEmitOnError": true,
+
+    /* Buenas prácticas adicionales, coherentes con "strict" */
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true
+  },
+  "include": ["src/**/*.ts"]
+}
