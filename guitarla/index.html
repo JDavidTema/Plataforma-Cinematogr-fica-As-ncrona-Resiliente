@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GuitarLA — Guitarras hechas para tocarse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="header__overlay"></div>
+    <div class="container header__content">
+      <a href="#" class="logo">
+        <img src="img/logo.svg" alt="Logotipo GuitarLA" />
+        <span class="logo__text">Guitar<em>LA</em></span>
+      </a>
+
+      <nav class="nav">
+        <a href="#inicio">Inicio</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#coleccion">Colección</a>
+        <a href="#blog">Blog</a>
+      </nav>
+
+      <button class="cart-toggle" id="cart-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="cart-panel">
+        <img src="img/carrito.png" alt="" aria-hidden="true" />
+        <span class="cart-toggle__badge" id="cart-count">0</span>
+        <span class="visually-hidden">Abrir carrito</span>
+      </button>
+    </div>
+
+    <div class="container hero" id="inicio">
+      <p class="hero__eyebrow">Hecho a mano &middot; Cuerdas por Los Angeles</p>
+      <h1 class="hero__title">El instrumento no elige<br />al músico. <em>Es al revés.</em></h1>
+      <p class="hero__text">Doce guitarras, cada una afinada por un luthier distinto. Encuentra la que ya sabe tu nombre.</p>
+      <a href="#coleccion" class="btn btn--primary">Ver la colección</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="collection" id="coleccion">
+      <div class="container">
+        <p class="section__eyebrow">Catálogo</p>
+        <h2 class="section__title">Nuestra Colección</h2>
+        <div class="guitar-grid" id="guitar-grid">
+          <!-- Las tarjetas se generan dinámicamente desde db.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__content">
+      <div class="logo logo--footer">
+        <img src="img/logo.svg" alt="" aria-hidden="true" />
+        <span class="logo__text">Guitar<em>LA</em></span>
+      </div>
+      <p>&copy; <span id="year"></span> GuitarLA. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Panel del carrito -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-panel" id="cart-panel" aria-hidden="true">
+    <div class="cart-panel__header">
+      <h2>Tu carrito</h2>
+      <button class="cart-panel__close" id="cart-close" aria-label="Cerrar carrito">&times;</button>
+    </div>
+
+    <div class="cart-panel__body" id="cart-items">
+      <!-- Los items del carrito se generan dinámicamente -->
+    </div>
+
+    <p class="cart-panel__empty" id="cart-empty">El carrito está vacío</p>
+
+    <div class="cart-panel__footer">
+      <div class="cart-panel__total">
+        <span>Total</span>
+        <span id="cart-total">$0</span>
+      </div>
+      <button class="btn btn--primary btn--block" id="cart-clear">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
